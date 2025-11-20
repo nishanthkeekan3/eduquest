@@ -1,0 +1,3724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuest - Interactive Learning Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Comic+Neue:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* Vibrant Color Palette */
+        :root {
+            --primary: #9c27b0; /* Purple */
+            --secondary: #ff9800; /* Golden */
+            --accent: #ffeb3b;
+            --success: #4caf50;
+            --info: #2196f3;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --dark-purple: #6a1b9a;
+            --gold: #ffc107;
+            --primary-purple: #6a0dad;
+            --light-purple: #9b59b6;
+            --light-gold: #ffec80;
+            --dark-gold: #daa520;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, var(--dark-purple), var(--primary), var(--gold));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Home Page */
+        .home-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Baloo 2', cursive;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+            animation: bounce 2s infinite, textGlow 3s infinite alternate;
+            background: linear-gradient(to right, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .logo::after {
+            content: "✨";
+            position: absolute;
+            top: -15px;
+            right: -20px;
+            font-size: 2rem;
+            animation: spin 5s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(156, 39, 176, 0.5); }
+            100% { text-shadow: 0 0 15px rgba(255, 193, 7, 0.8); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .login-options {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .login-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .student-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .teacher-btn {
+            background-color: var(--gold);
+            color: var(--dark);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Signup Form */
+        .signup-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.5s;
+            color: var(--dark);
+        }
+
+        .signup-title {
+            font-family: 'Baloo 2', cursive;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .required::after {
+            content: '*';
+            color: var(--secondary);
+            margin-left: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.3);
+        }
+
+        .error-message {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: #7b1fa2;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Quiz Component */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.5s;
+            color: var(--dark);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-title {
+            font-family: 'Baloo 2', cursive;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .quiz-progress {
+            background-color: var(--gold);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .question-container {
+            margin: 2rem 0;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .option-btn.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .prev-btn {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        .next-btn {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .submit-btn {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Results Page */
+        .results-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.5s;
+            color: var(--dark);
+        }
+
+        .results-title {
+            font-family: 'Baloo 2', cursive;
+            color: var(--primary);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .learning-pace {
+            text-align: center;
+            font-size: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .pace-fast {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+        }
+
+        .pace-medium {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: var(--gold);
+        }
+
+        .pace-slow {
+            background-color: rgba(255, 152, 0, 0.2);
+            color: var(--secondary);
+        }
+
+        .result-section {
+            margin: 2rem 0;
+        }
+
+        .section-title {
+            font-family: 'Baloo 2', cursive;
+            color: var(--info);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .result-item {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            background-color: rgba(248, 249, 250, 0.8);
+        }
+
+        .correct-answer {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .user-answer.correct {
+            color: var(--success);
+        }
+
+        .user-answer.incorrect {
+            color: var(--secondary);
+        }
+
+        /* About Section */
+        .about-container {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+            border-top: 2px solid var(--gold);
+        }
+
+        .about-title {
+            font-family: 'Baloo 2', cursive;
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .creators {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Decorations */
+        .floating {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .floating-1 { top: 10%; left: 5%; font-size: 3rem; animation-delay: 0s; }
+        .floating-2 { top: 20%; right: 10%; font-size: 4rem; animation-delay: 0.5s; }
+        .floating-3 { bottom: 15%; left: 15%; font-size: 3.5rem; animation-delay: 1s; }
+        .floating-4 { bottom: 25%; right: 5%; font-size: 3rem; animation-delay: 1.5s; }
+        .floating-5 { top: 30%; left: 20%; font-size: 2.5rem; animation-delay: 0.2s; }
+        .floating-6 { top: 60%; right: 20%; font-size: 3rem; animation-delay: 0.7s; }
+
+        /* New cute graphics */
+        .graphic {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.8;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .graphic-1 { top: 15%; right: 15%; font-size: 5rem; animation-delay: 0.3s; }
+        .graphic-2 { bottom: 20%; left: 10%; font-size: 4rem; animation-delay: 0.6s; }
+        .graphic-3 { top: 70%; left: 20%; font-size: 3.5rem; animation-delay: 0.9s; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-options {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .floating, .graphic {
+                display: none;
+            }
+        }
+
+        /* Hidden class for toggling views */
+        .hidden {
+            display: none;
+        }
+
+        /* Chatbot Styles - Enhanced */
+        #chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+        }
+        
+        #chatbot-container.visible {
+            display: flex;
+            transform: translateY(0);
+            opacity: 1;
+            animation: wiggle 0.5s ease;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(5deg); }
+            75% { transform: translateY(-5px) rotate(-5deg); }
+        }
+        
+        #chatbot-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        #chatbot-avatar {
+            font-size: 24px;
+            margin-right: 10px;
+            animation: catBlink 4s infinite;
+        }
+
+        @keyframes catBlink {
+            0%, 48%, 52%, 100% { transform: scale(1, 1); }
+            50% { transform: scale(1, 0.1); }
+        }
+        
+        #chatbot-title {
+            font-weight: bold;
+            flex-grow: 1;
+            font-family: 'Baloo 2', cursive;
+        }
+        
+        #chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0 5px;
+            transition: transform 0.3s;
+        }
+
+        #chatbot-close:hover {
+            transform: rotate(90deg);
+        }
+        
+        #chatbot-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f9f9f9;
+            flex-grow: 1;
+        }
+        
+        .chatbot-message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 80%;
+            font-size: 14px;
+            line-height: 1.4;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: messageAppear 0.3s forwards;
+        }
+
+        @keyframes messageAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bot-message {
+            background: var(--light);
+            color: var(--dark);
+            border-bottom-left-radius: 5px;
+            align-self: flex-start;
+        }
+        
+        .user-message {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+            margin-left: auto;
+        }
+        
+        #chatbot-input-container {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+            background: white;
+        }
+        
+        #chatbot-input {
+            flex-grow: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            font-family: 'Comic Neue', cursive;
+            transition: all 0.3s;
+        }
+        
+        #chatbot-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(156, 39, 176, 0.2);
+        }
+        
+        #chatbot-send {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            margin-left: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        #chatbot-send:hover {
+            transform: scale(1.1);
+            background: var(--secondary);
+        }
+        
+        #chatbot-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: catDance 8s infinite, bounce 2s infinite;
+        }
+
+        @keyframes catDance {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateX(10px) rotate(10deg); }
+            50% { transform: translateY(-20px) rotate(0deg); }
+            75% { transform: translateX(-10px) rotate(-10deg); }
+        }
+        
+        #chatbot-toggle:hover {
+            transform: scale(1.1);
+            background: var(--secondary);
+            animation: none;
+        }
+
+        /* Phone number validation */
+        .phone-error {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .invalid {
+            border-color: var(--secondary) !important;
+        }
+
+        /* Mood Detection Styles */
+        #mood-detection-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+        }
+
+        #mood-display {
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        #video-feed {
+            width: 200px;
+            height: 150px;
+            border-radius: 5px;
+            display: block;
+        }
+
+        #attention-alert {
+            color: #ff0000;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 5px;
+            display: none;
+        }
+
+        #mood-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Motivational Quote Styles */
+        .quote-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.5s;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            animation: textGlow 3s infinite alternate;
+        }
+
+        .quote-author {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .demo-class-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 2rem auto;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .demo-class-btn:hover {
+            background-color: #e68a00;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .demo-description {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            animation: fadeIn 1s;
+        }
+
+        .demo-feature {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+
+        .feature-text {
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        /* Dashboard Page */
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .dashboard-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(to right, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dashboard-options {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-btn {
+            padding: 1.5rem 3rem;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 250px;
+            min-height: 150px;
+        }
+
+        .dashboard-btn i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .dashboard-btn:hover::before {
+            left: 100%;
+        }
+
+        .test-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .demo-btn {
+            background-color: var(--gold);
+            color: var(--dark);
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Demo Class Page */
+        .demo-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 1000px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.5s;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .demo-title {
+            font-family: 'Baloo 2', cursive;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        #demo-video {
+            width: 100%;
+            display: block;
+        }
+
+        #sleep-detection {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .demo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .control-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-btn:hover {
+            background-color: #7b1fa2;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .demo-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: rgba(248, 249, 250, 0.8);
+            border-radius: 10px;
+            padding: 1.5rem;
+            min-width: 200px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        /* Teacher Portal Styles */
+        .teacher-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .teacher-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--light-gold), transparent 70%);
+            opacity: 0.1;
+            z-index: -1;
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .teacher-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .teacher-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .teacher-title {
+            color: var(--gold);
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 600;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        .teacher-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .teacher-title:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .teacher-controls {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-width: 300px;
+        }
+
+        .search-input {
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: 30px;
+            width: 100%;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .refresh-btn {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--dark-gray);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+        }
+
+        .refresh-btn:active {
+            transform: translateY(0);
+        }
+
+        .dashboard-container-teacher {
+            margin-top: 2rem;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.8rem;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--light-purple));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .students-table-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            transition: all 0.4s ease;
+        }
+
+        .students-table-container:hover {
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .students-table th {
+            background: linear-gradient(135deg, var(--primary-purple), var(--dark-purple));
+            color: var(--gold);
+            padding: 1.2rem;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .students-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        .students-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .students-table tr {
+            transition: all 0.3s ease;
+        }
+
+        .students-table tr:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .pace-cell {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .pace-fast {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .pace-medium {
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+
+        .pace-slow {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--dark-gray);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(218, 165, 32, 0.3);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(218, 165, 32, 0.4);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        .pagination-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .pagination-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .pagination-btn:not(:disabled):hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #page-info {
+            color: var(--gold);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .modal.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, var(--dark-purple), var(--primary-purple));
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-30px) scale(0.95);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal.visible .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23ffd70010" width="50" height="50" x="0" y="0"></rect><rect fill="%23ffd70010" width="50" height="50" x="50" y="50"></rect></svg>');
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .modal-header {
+            padding: 1.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .modal-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .modal-title {
+            margin: 0;
+            color: var(--gold);
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-btn:hover {
+            color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .student-info-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .student-info-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .student-info-left {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: var(--gold);
+            min-width: 120px;
+        }
+
+        .info-value {
+            color: rgba(255, 255, 255, 0.9);
+            flex: 1;
+        }
+
+        .student-info-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .score-card {
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .score-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .iq-score {
+            border-top: 4px solid #3498db;
+        }
+
+        .eq-score {
+            border-top: 4px solid #2ecc71;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .score-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .pace-indicator {
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pace-indicator:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .pace-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pace-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .pace-fast {
+            color: #2ecc71;
+        }
+
+        .pace-medium {
+            color: #f1c40f;
+        }
+
+        .pace-slow {
+            color: #e74c3c;
+        }
+
+        .section-title {
+            color: var(--gold);
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .chart-container {
+            height: 300px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container::before {
+            content: 'Mood Analysis Chart';
+            position: absolute;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .mood-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .mood-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .mood-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .mood-type {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .mood-percentage {
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1.5rem;
+        }
+
+        .modal-action-btn {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--dark-gray);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+        }
+
+        .modal-action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+        }
+
+        .modal-action-btn:active {
+            transform: translateY(0);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 2rem auto 0;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .back-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Floating elements animation */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .teacher-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .teacher-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-container {
+                min-width: auto;
+                flex-grow: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .teacher-container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .modal-body {
+                padding: 1.5rem;
+            }
+            
+            .dashboard-options {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .modal-action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Enhanced Floating decorative elements -->
+        <div class="floating floating-1">✏️</div>
+        <div class="floating floating-2">📚</div>
+        <div class="floating floating-3">🎒</div>
+        <div class="floating floating-4">🧮</div>
+        <div class="floating floating-5">✏️</div>
+        <div class="floating floating-6">📚</div>
+        
+        <!-- New cute graphics -->
+        <div class="graphic graphic-1">🌟</div>
+        <div class="graphic graphic-2">🌈</div>
+        <div class="graphic graphic-3">🎨</div>
+        
+        <!-- Home Page -->
+        <div id="home-page" class="home-container animate__animated animate__fadeIn">
+            <h1 class="logo">EduQuest</h1>
+            <p class="tagline">Where learning meets fun! Discover your learning style with our interactive quizzes.</p>
+            
+            <div class="login-options">
+                <button 
+                    id="student-signup-btn"
+                    class="login-btn student-btn animate__animated animate__bounceInLeft"
+                >
+                    📝 Student Sign Up
+                </button>
+                <button 
+                    id="student-login-btn"
+                    class="login-btn student-btn animate__animated animate__bounceInLeft"
+                >
+                    🔑 Student Login
+                </button>
+                <button 
+                    id="teacher-btn"
+                    class="login-btn teacher-btn animate__animated animate__bounceInRight"
+                >
+                    👩‍🏫 Teacher Login
+                </button>
+            </div>
+        </div>
+        
+        <!-- Student Signup Form -->
+        <div id="signup-page" class="signup-container hidden">
+            <h2 class="signup-title">Student Registration</h2>
+            
+            <form id="signup-form">
+                <div class="form-group">
+                    <label class="form-label required">First Name</label>
+                    <input
+                        type="text"
+                        id="firstName"
+                        class="form-input"
+                        placeholder="Enter your first name"
+                        required
+                    />
+                    <span id="firstName-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Last Name</label>
+                    <input
+                        type="text"
+                        id="lastName"
+                        class="form-input"
+                        placeholder="Enter your last name"
+                        required
+                    />
+                    <span id="lastName-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Parent Email</label>
+                    <input
+                        type="email"
+                        id="parentEmail"
+                        class="form-input"
+                        placeholder="Enter parent's email"
+                        required
+                    />
+                    <span id="parentEmail-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Student Email</label>
+                    <input
+                        type="email"
+                        id="studentEmail"
+                        class="form-input"
+                        placeholder="Enter your email (optional)"
+                    />
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        class="form-input"
+                        placeholder="Create a password"
+                        required
+                    />
+                    <span id="password-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        class="form-input"
+                        placeholder="Confirm your password"
+                        required
+                    />
+                    <span id="confirmPassword-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        class="form-input"
+                        placeholder="Enter phone number"
+                        required
+                        maxlength="10"
+                    />
+                    <span id="phone-error" class="phone-error">Phone number must be 10 digits</span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Grade Group</label>
+                    <select id="grade" class="form-input" required>
+                        <option value="">Select Grade Group</option>
+                        <option value="1-3">Grade 1-3</option>
+                        <option value="4-6">Grade 4-6</option>
+                        <option value="7-10">Grade 7-10</option>
+                    </select>
+                    <span id="grade-error" class="error-message hidden"></span>
+                </div>
+                
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+            <button id="back-to-home-from-signup" class="submit-btn" style="margin-top: 1rem;">Back to Home</button>
+        </div>
+        
+        <!-- Student Login Form -->
+        <div id="login-page" class="signup-container hidden">
+            <h2 class="signup-title">Student Login</h2>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label required">Parent Email</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        class="form-input"
+                        placeholder="Enter parent's email"
+                        required
+                    />
+                    <span id="loginEmail-error" class="error-message hidden"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        class="form-input"
+                        placeholder="Enter your password"
+                        required
+                    />
+                    <span id="loginPassword-error" class="error-message hidden"></span>
+                </div>
+                
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <button id="back-to-home-from-login" class="submit-btn" style="margin-top: 1rem;">Back to Home</button>
+        </div>
+        
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="hidden">
+            <div class="dashboard-container">
+                <h2 class="dashboard-title">Welcome, <span id="student-name"></span>!</h2>
+                <div class="dashboard-options">
+                    <button id="take-test-btn" class="dashboard-btn test-btn">
+                        <i class="fas fa-graduation-cap"></i>
+                        Take Test
+                    </button>
+                    <button id="take-demo-btn" class="dashboard-btn demo-btn">
+                        <i class="fas fa-video"></i>
+                        Take Demo
+                    </button>
+                </div>
+                <button id="logout-btn" class="submit-btn" style="margin-top: 2rem;">Logout</button>
+            </div>
+        </div>
+        
+        <!-- Teacher Login -->
+        <div id="teacher-page" class="teacher-container hidden">
+            <div class="teacher-header">
+                <h2 class="teacher-title floating">
+                    <i class="fas fa-chalkboard-teacher"></i> Teacher Portal
+                </h2>
+                
+                <div class="teacher-controls">
+                    <div class="search-container">
+                        <input type="text" id="student-search" class="search-input" placeholder="Search students...">
+                        <button id="search-btn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <button id="refresh-students" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <div class="dashboard-container-teacher">
+                <div class="stats-container">
+                    <div class="stat-card floating" style="animation-delay: 0.1s">
+                        <div class="stat-value" id="total-students">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card floating" style="animation-delay: 0.2s">
+                        <div class="stat-value" id="avg-iq">0</div>
+                        <div class="stat-label">Avg IQ Score</div>
+                    </div>
+                    <div class="stat-card floating" style="animation-delay: 0.3s">
+                        <div class="stat-value" id="avg-eq">0</div>
+                        <div class="stat-label">Avg EQ Score</div>
+                    </div>
+                    <div class="stat-card floating" style="animation-delay: 0.4s">
+                        <div class="stat-value" id="fast-learners">0</div>
+                        <div class="stat-label">Fast Learners</div>
+                    </div>
+                </div>
+                
+                <div class="students-table-container">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Grade Group</th>
+                                <th>Parent Email</th>
+                                <th>Signup Date</th>
+                                <th>IQ Score</th>
+                                <th>EQ Score</th>
+                                <th>Pace</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <!-- Students will be loaded here -->
+                            <tr>
+                                <td colspan="9" class="no-students">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination-controls">
+                    <button id="prev-page" class="pagination-btn" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <span id="page-info">Page 1 of 1</span>
+                    <button id="next-page" class="pagination-btn" disabled>
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Student Details Modal -->
+            <div id="student-modal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modal-title" class="modal-title">
+                            <i class="fas fa-user-graduate"></i> Student Details
+                        </h3>
+                        <button id="close-modal" class="close-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="student-info-container">
+                            <div class="student-info-left">
+                                <div class="info-item">
+                                    <span class="info-label">Full Name:</span>
+                                    <span id="detail-name" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Grade Group:</span>
+                                    <span id="detail-grade" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Parent Email:</span>
+                                    <span id="detail-parent-email" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Student Email:</span>
+                                    <span id="detail-student-email" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Phone:</span>
+                                    <span id="detail-phone" class="info-value"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Signup Date:</span>
+                                    <span id="detail-signup-date" class="info-value"></span>
+                                </div>
+                            </div>
+                            <div class="student-info-right">
+                                <div class="score-card iq-score floating" style="animation-delay: 0.1s">
+                                    <div class="score-label">IQ Score</div>
+                                    <div class="score-value" id="detail-iq-score">--</div>
+                                </div>
+                                <div class="score-card eq-score floating" style="animation-delay: 0.2s">
+                                    <div class="score-label">EQ Score</div>
+                                    <div class="score-value" id="detail-eq-score">--</div>
+                                </div>
+                                <div class="pace-indicator floating" style="animation-delay: 0.3s">
+                                    <div class="pace-label">Learning Pace</div>
+                                    <div class="pace-value" id="detail-pace">--</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mood-analysis-section">
+                            <h4 class="section-title">
+                                <i class="fas fa-smile"></i> Mood Analysis
+                            </h4>
+                            <div id="mood-chart" class="chart-container"></div>
+                            <div id="mood-details" class="mood-details"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="contact-parent" class="modal-action-btn">
+                            <i class="fas fa-envelope"></i> Contact Parent
+                        </button>
+                        <button id="download-report" class="modal-action-btn">
+                            <i class="fas fa-file-download"></i> Download Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="back-to-home-from-teacher" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </button>
+        </div>
+        
+        <!-- Quiz Page -->
+        <div id="quiz-page" class="quiz-container hidden">
+            <div class="quiz-header">
+                <h2 class="quiz-title" id="quiz-type">IQ Quiz</h2>
+                <div class="quiz-progress" id="quiz-progress">Question 1 of 10</div>
+            </div>
+            
+            <div class="question-container">
+                <h3 class="question-text" id="question-text">What is 12 + 15?</h3>
+                <div class="options-grid" id="options-container">
+                    <button class="option-btn" data-option="1">27</button>
+                    <button class="option-btn" data-option="2">25</button>
+                    <button class="option-btn" data-option="3">30</button>
+                    <button class="option-btn" data-option="4">22</button>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button id="prev-btn" class="nav-btn prev-btn" disabled>Previous</button>
+                <button id="next-btn" class="nav-btn next-btn">Next</button>
+                <button id="submit-quiz" class="nav-btn submit-btn hidden">Submit Quiz</button>
+            </div>
+        </div>
+        
+        <!-- Results Page -->
+        <div id="results-page" class="results-container hidden">
+            <h2 class="results-title">Quiz Results</h2>
+            <div id="student-info" style="text-align: center; margin-bottom: 1rem;"></div>
+            
+            <div class="learning-pace pace-medium" id="learning-pace">
+                Your Learning Pace: Medium
+            </div>
+            
+            <div class="result-section">
+                <h3 class="section-title">IQ Quiz Results</h3>
+                <div id="iq-results">
+                    <!-- Results will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <h3 class="section-title">EQ Quiz Results</h3>
+                <div id="eq-results">
+                    <!-- Results will be inserted here by JavaScript -->
+                </div>
+            </div>
+    
+            <div class="result-section">
+                <h3 class="section-title">Mood Analysis</h3>
+                <div id="mood-results">
+                    <!-- Mood results will be inserted here -->
+                </div>
+            </div>
+            
+            <button id="restart-btn" class="submit-btn" style="margin-top: 2rem;">Start New Quiz</button>
+            <button id="back-to-dashboard-from-results" class="submit-btn" style="margin-top: 1rem;">Back to Dashboard</button>
+        </div>
+        
+        <!-- Demo Class Page -->
+        <div id="demo-page" class="demo-container hidden">
+            <h2 class="demo-title">Interactive Demo Class</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Experience our interactive learning environment with real-time attention tracking</p>
+            
+            <div class="video-container">
+                <video id="demo-video" autoplay playsinline></video>
+                <div id="sleep-detection">Eyes Closed!</div>
+            </div>
+            
+            <div class="demo-controls">
+                <button id="start-demo" class="control-btn">
+                    <i class="fas fa-play"></i> Start Demo
+                </button>
+                <button id="stop-demo" class="control-btn" disabled>
+                    <i class="fas fa-stop"></i> Stop Demo
+                </button>
+                <button id="join-class" class="control-btn">
+                    <i class="fas fa-users"></i> Join Live Class
+                </button>
+            </div>
+            
+            <div class="demo-stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="attention-level">0%</div>
+                    <div class="stat-label">Attention Level</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="focus-time">0s</div>
+                    <div class="stat-label">Focused Time</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="distractions">0</div>
+                    <div class="stat-label">Distractions</div>
+                </div>
+            </div>
+            
+            <button id="back-to-dashboard-from-demo" class="submit-btn" style="margin-top: 2rem;">Back to Dashboard</button>
+        </div>
+    
+        <!-- About Section -->
+        <div class="about-container">
+            <h3 class="about-title">About EduQuest</h3>
+            <p class="about-text">
+                EduQuest is an interactive learning platform designed to make education fun and engaging for students of all ages. 
+                Our quizzes help identify learning styles and provide personalized feedback to enhance the learning experience.
+            </p>
+            <p class="about-text">
+                Created with ❤️ by: <span class="creators">Nishanth Keekan, Apoorva Bhat, Medha achar</span>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Enhanced Chatbot -->
+    <div id="chatbot-container">
+        <div id="chatbot-header">
+            <div id="chatbot-avatar">🐱</div>
+            <div id="chatbot-title">EduQuest Helper</div>
+            <button id="chatbot-close">×</button>
+        </div>
+        <div id="chatbot-messages">
+            <div class="chatbot-message bot-message">Hi there! I'm Kitty, your EduQuest helper. How can I assist you today?</div>
+        </div>
+        <div id="chatbot-input-container">
+            <input type="text" id="chatbot-input" placeholder="Ask me anything about EduQuest...">
+            <button id="chatbot-send">➤</button>
+        </div>
+    </div>
+    <button id="chatbot-toggle" class="cat-mascot">🐱</button>
+    
+    <!-- Mood Detection -->
+    <button id="mood-toggle">😊</button>
+    <div id="mood-detection-container">
+        <div id="mood-display">Mood: Neutral</div>
+        <video id="video-feed" autoplay playsinline></video>
+        <div id="attention-alert">Please pay attention to the quiz!</div>
+    </div>
+    
+    <script>
+        // Application State
+        const state = {
+            currentPage: 'home',
+            studentData: null,
+            gradeGroup: '',
+            currentQuiz: 'iq',
+            currentQuestion: 0,
+            answers: {},
+            quizStarted: null,
+            quizFinished: null,
+            moodData: [],
+            attentionWarnings: 0,
+            questions: {
+                '1-3': {
+                    iq: [
+                        
+                       
+                        {
+                            question: "What is 18 - 9?",
+                            options: ["7", "8", "9", "10"],
+                            answer: "9"
+                        },
+                        {
+                            question: "How many days are in a week?",
+                            options: ["5", "6", "7", "8"],
+                            answer: "7"
+                        },
+                        {
+                            question: "Which is the largest number?",
+                            options: ["15", "20", "10", "5"],
+                            answer: "20"
+                        },
+                        {
+                            question: "What is half of 10?",
+                            options: ["2", "5", "8", "10"],
+                            answer: "5"
+                        },
+                        {
+                            question: "Which is the smallest number?",
+                            options: ["3", "1", "5", "7"],
+                            answer: "1"
+                        }
+                    ],
+                    eq: [
+                        
+                        {
+                            question: "What would you do if you see someone being bullied?",
+                            options: ["Join in", "Tell a teacher", "Ignore it", "Laugh"],
+                            answer: "Tell a teacher"
+                        },
+                        {
+                            question: "How do you react when you don't get what you want?",
+                            options: ["Get angry", "Cry", "Accept it calmly", "Blame others"],
+                            answer: "Accept it calmly"
+                        },
+                        {
+                            question: "What would you do if a classmate forgot their lunch?",
+                            options: ["Laugh at them", "Share your lunch", "Ignore them", "Tell others"],
+                            answer: "Share your lunch"
+                        },
+                        {
+                            question: "How do you feel when someone compliments your work?",
+                            options: ["Angry", "Proud", "Sad", "Don't care"],
+                            answer: "Proud"
+                        },
+                        {
+                            question: "What would you do if you see someone fall down?",
+                            options: ["Laugh", "Help them up", "Ignore", "Tell others to laugh"],
+                            answer: "Help them up"
+                        }
+                    ]
+                },
+                '4-6': {
+                    iq: [
+                       
+                        {
+                            question: "What is 25% of 80?",
+                            options: ["10", "20", "30", "40"],
+                            answer: "20"
+                        },
+                        {
+                            question: "If today is Monday, what day will it be in 10 days?",
+                            options: ["Thursday", "Friday", "Saturday", "Sunday"],
+                            answer: "Thursday"
+                        },
+                        {
+                            question: "What is the perimeter of a square with side length 5?",
+                            options: ["10", "15", "20", "25"],
+                            answer: "20"
+                        },
+                        {
+                            question: "Which fraction is equivalent to 0.5?",
+                            options: ["1/4", "1/2", "1/3", "2/3"],
+                            answer: "1/2"
+                        },
+                        {
+                            question: "What is 12 squared?",
+                            options: ["121", "124", "144", "169"],
+                            answer: "144"
+                        }
+                    ],
+                    eq: [
+                        {
+                            question: "What would you do if you won a competition?",
+                            options: ["Brag about it", "Share credit with team", "Ignore others", "Make fun of losers"],
+                            answer: "Share credit with team"
+                        },
+                        {
+                            question: "How do you handle disagreements with friends?",
+                            options: ["Fight", "Talk it out", "Stop being friends", "Get others involved"],
+                            answer: "Talk it out"
+                        },
+                        {
+                            question: "What would you do if you saw someone drop their books?",
+                            options: ["Laugh", "Help pick them up", "Step on them", "Ignore"],
+                            answer: "Help pick them up"
+                        },
+                        {
+                            question: "How do you feel when someone else succeeds?",
+                            options: ["Jealous", "Happy for them", "Angry", "Don't care"],
+                            answer: "Happy for them"
+                        },
+                        {
+                            question: "What would you do if you broke something by accident?",
+                            options: ["Hide it", "Blame someone else", "Admit it", "Run away"],
+                            answer: "Admit it"
+                        }
+                    ]
+                },
+                '7-10': {
+                    iq: [
+                        
+                        
+                        {
+                            question: "What is 3/4 expressed as a percentage?",
+                            options: ["25%", "50%", "75%", "100%"],
+                            answer: "75%"
+                        },
+                        {
+                            question: "What is the next prime number after 7?",
+                            options: ["8", "9", "10", "11"],
+                            answer: "11"
+                        },
+                        {
+                            question: "What is the sum of the angles in a quadrilateral?",
+                            options: ["180°", "270°", "360°", "450°"],
+                            answer: "360°"
+                        },
+                        {
+                            question: "What is 2 to the power of 5?",
+                            options: ["10", "16", "32", "64"],
+                            answer: "32"
+                        },
+                        {
+                            question: "What is the formula for the area of a circle?",
+                            options: ["πd", "2πr", "πr²", "2πr²"],
+                            answer: "πr²"
+                        }
+                    ],
+                    eq: [
+                        
+                        
+                        {
+                            question: "How do you handle group project conflicts?",
+                            options: ["Take over", "Compromise", "Quit the group", "Blame others"],
+                            answer: "Compromise"
+                        },
+                        {
+                            question: "What would you do if you saw someone cheating?",
+                            options: ["Join them", "Report it", "Ignore it", "Blackmail them"],
+                            answer: "Report it"
+                        },
+                        {
+                            question: "How do you feel about public speaking?",
+                            options: ["Terrified", "Nervous but try", "Confident", "Refuse to do it"],
+                            answer: "Nervous but try"
+                        },
+                        {
+                            question: "What would you do if you made a mistake in front of class?",
+                            options: ["Laugh it off", "Feel embarrassed", "Blame others", "Run out"],
+                            answer: "Laugh it off"
+                        },
+                        {
+                            question: "How do you handle peer pressure?",
+                            options: ["Always give in", "Stand your ground", "Feel confused", "Get angry"],
+                            answer: "Stand your ground"
+                        }
+                    ]
+                }
+            },
+            // Demo class state
+            demoRunning: false,
+            attentionLevel: 0,
+            focusTime: 0,
+            distractions: 0,
+            demoInterval: null,
+            sleepDetection: false,
+            sleepDetectionInterval: null
+        };
+    
+        // Motivational quotes
+        const motivationalQuotes = [
+            {
+                text: "Education is the most powerful weapon which you can use to change the world.",
+                author: "Nelson Mandela"
+            },
+            {
+                text: "The more that you read, the more things you will know. The more that you learn, the more places you'll go.",
+                author: "Dr. Seuss"
+            },
+            {
+                text: "Success is not final, failure is not fatal: It is the courage to continue that counts.",
+                author: "Winston Churchill"
+            },
+            {
+                text: "The beautiful thing about learning is that no one can take it away from you.",
+                author: "B.B. King"
+            },
+            {
+                text: "Don't let what you cannot do interfere with what you can do.",
+                author: "John Wooden"
+            },
+            {
+                text: "The expert in anything was once a beginner.",
+                author: "Helen Hayes"
+            },
+            {
+                text: "You don't have to be great to start, but you have to start to be great.",
+                author: "Zig Ziglar"
+            },
+            {
+                text: "Learning is a treasure that will follow its owner everywhere.",
+                author: "Chinese Proverb"
+            }
+        ];
+    
+        // Mock database for storing student data
+        const mockDatabase = {
+            students: [],
+            users: [],
+            teachers: [
+                {
+                    email: "teacher@eduquest.com",
+                    password: "teacher123"
+                }
+            ]
+        };
+    
+        // DOM Elements
+        const pages = {
+            home: document.getElementById('home-page'),
+            signup: document.getElementById('signup-page'),
+            login: document.getElementById('login-page'),
+            teacher: document.getElementById('teacher-page'),
+            quiz: document.getElementById('quiz-page'),
+            results: document.getElementById('results-page'),
+            dashboard: document.getElementById('dashboard-page'),
+            demo: document.getElementById('demo-page')
+        };
+    
+        // Mood Detection Elements
+        const moodToggle = document.getElementById('mood-toggle');
+        const moodContainer = document.getElementById('mood-detection-container');
+        const moodDisplay = document.getElementById('mood-display');
+        const videoFeed = document.getElementById('video-feed');
+        const attentionAlert = document.getElementById('attention-alert');
+        
+        // Demo Class Elements
+        const demoVideo = document.getElementById('demo-video');
+        const sleepDetection = document.getElementById('sleep-detection');
+        const startDemoBtn = document.getElementById('start-demo');
+        const stopDemoBtn = document.getElementById('stop-demo');
+        const joinClassBtn = document.getElementById('join-class');
+        const attentionLevelEl = document.getElementById('attention-level');
+        const focusTimeEl = document.getElementById('focus-time');
+        const distractionsEl = document.getElementById('distractions');
+    
+        // Navigation Functions
+        function showPage(page) {
+            // Hide all pages
+            Object.values(pages).forEach(p => p.classList.add('hidden'));
+            // Show requested page
+            pages[page].classList.remove('hidden');
+            state.currentPage = page;
+    
+            // Special handling for dashboard page
+            if (page === 'dashboard' && state.studentData) {
+                document.getElementById('student-name').textContent = 
+                    `${state.studentData.firstName} ${state.studentData.lastName}`;
+            }
+    
+            // Start/stop mood detection based on page
+            if (page === 'quiz' && state.currentQuiz === 'eq') {
+                startMoodDetection();
+                moodContainer.style.display = 'block';
+            } else {
+                stopMoodDetection();
+                moodContainer.style.display = 'none';
+            }
+            
+            // Stop demo when leaving demo page
+            if (page !== 'demo' && state.demoRunning) {
+                stopDemo();
+            }
+        }
+    
+        // Mood Detection Functions
+        function startMoodDetection() {
+            // Reset mood data for new quiz
+            state.moodData = [];
+            state.attentionWarnings = 0;
+    
+            // Check if browser supports media devices
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                console.error("Camera access not supported");
+                return;
+            }
+    
+            // Start video stream
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    videoFeed.srcObject = stream;
+                    detectMood();
+                })
+                .catch(err => {
+                    console.error("Error accessing camera:", err);
+                });
+        }
+    
+        function stopMoodDetection() {
+            if (videoFeed.srcObject) {
+                videoFeed.srcObject.getTracks().forEach(track => track.stop());
+                videoFeed.srcObject = null;
+            }
+        }
+    
+        function detectMood() {
+            // This is a simplified version of the Python mood detection
+            // In a real implementation, you would use a proper face detection library
+            
+            // Simulate mood detection for demo purposes
+            const moods = ['Happy', 'Neutral', 'Sad', 'Angry', 'Surprised'];
+            const randomMood = moods[Math.floor(Math.random() * moods.length)];
+            
+            // Update display
+            moodDisplay.textContent = `Mood: ${randomMood}`;
+            
+            // Store mood data for analysis
+            if (state.currentPage === 'quiz' && state.currentQuiz === 'eq') {
+                state.moodData.push(randomMood);
+                
+                // Simulate attention check (every 5-10 seconds)
+                if (Math.random() < 0.1) {
+                    const isDistracted = Math.random() < 0.3; // 30% chance of being distracted
+                    if (isDistracted) {
+                        state.attentionWarnings++;
+                        attentionAlert.style.display = 'block';
+                        setTimeout(() => {
+                            attentionAlert.style.display = 'none';
+                        }, 3000);
+                    }
+                }
+            }
+            
+            // Continue detection
+            if (state.currentPage === 'quiz' && state.currentQuiz === 'eq') {
+                setTimeout(detectMood, 1000);
+            }
+        }
+    
+        // Toggle mood detection visibility
+        moodToggle.addEventListener('click', () => {
+            moodContainer.style.display = moodContainer.style.display === 'none' ? 'block' : 'none';
+        });
+    
+        // Demo Class Functions
+        function startDemo() {
+            // Check if browser supports media devices
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert("Camera access is not supported in your browser");
+                return;
+            }
+            
+            // Request camera access
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    demoVideo.srcObject = stream;
+                    state.demoRunning = true;
+                    startDemoBtn.disabled = true;
+                    stopDemoBtn.disabled = false;
+                    
+                    // Start updating stats
+                    state.demoInterval = setInterval(updateDemoStats, 1000);
+                    
+                    // Start sleep detection simulation
+                    startSleepDetection();
+                })
+                .catch(err => {
+                    console.error("Error accessing camera:", err);
+                    alert("Could not access camera. Please make sure you've granted permission.");
+                });
+        }
+        
+        function stopDemo() {
+            if (demoVideo.srcObject) {
+                demoVideo.srcObject.getTracks().forEach(track => track.stop());
+                demoVideo.srcObject = null;
+            }
+            
+            state.demoRunning = false;
+            startDemoBtn.disabled = false;
+            stopDemoBtn.disabled = true;
+            
+            // Clear intervals
+            if (state.demoInterval) {
+                clearInterval(state.demoInterval);
+                state.demoInterval = null;
+            }
+            
+            if (state.sleepDetectionInterval) {
+                clearInterval(state.sleepDetectionInterval);
+                state.sleepDetectionInterval = null;
+            }
+            
+            sleepDetection.style.display = 'none';
+        }
+        
+        function startSleepDetection() {
+            // Simulate sleep detection
+            state.sleepDetectionInterval = setInterval(() => {
+                // Randomly toggle sleep detection
+                if (Math.random() < 0.1) { // 10% chance to show "sleeping"
+                    sleepDetection.style.display = 'block';
+                    
+                    // Play alert sound
+                    if ('Audio' in window) {
+                        const audio = new Audio('data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU...');
+                        audio.volume = 0.2;
+                        audio.play().catch(e => console.log("Audio play failed:", e));
+                    }
+                    
+                    setTimeout(() => {
+                        sleepDetection.style.display = 'none';
+                    }, 2000);
+                }
+            }, 5000);
+        }
+        
+        function updateDemoStats() {
+            // Simulate changing attention levels
+            state.attentionLevel = Math.min(100, Math.max(0, state.attentionLevel + (Math.random() * 10 - 4)));
+            state.focusTime++;
+            
+            // Randomly increment distractions
+            if (Math.random() < 0.1) {
+                state.distractions++;
+            }
+            
+            // Update UI
+            attentionLevelEl.textContent = `${Math.round(state.attentionLevel)}%`;
+            focusTimeEl.textContent = `${state.focusTime}s`;
+            distractionsEl.textContent = state.distractions;
+        }
+        
+        function generateMeetingLink() {
+            // In a real implementation, you would integrate with a video API like Zoom, Jitsi, or Daily.co
+            // For demo purposes, we'll generate a random meeting ID
+            const meetingId = Math.random().toString(36).substring(2, 10);
+            return `https://meet.eduquest.demo/${meetingId}`;
+        }
+        
+        function joinLiveClass() {
+            const meetingLink = generateMeetingLink();
+            alert(`In a complete implementation, this would redirect to: ${meetingLink}\n\nFor now, we'll open a new tab with a placeholder.`);
+            window.open('https://meet.jit.si/EduQuestDemo', '_blank');
+        }
+    
+        // Event Listeners
+        document.getElementById('student-signup-btn').addEventListener('click', () => {
+            showPage('signup');
+        });
+    
+        document.getElementById('student-login-btn').addEventListener('click', () => {
+            showPage('login');
+        });
+    
+        document.getElementById('teacher-btn').addEventListener('click', () => {
+            // In a real implementation, you would show a login form first
+            // For demo purposes, we'll directly show the teacher portal
+            showPage('teacher');
+        });
+    
+        document.getElementById('back-to-home-from-signup').addEventListener('click', () => {
+            showPage('home');
+        });
+        
+        document.getElementById('back-to-home-from-login').addEventListener('click', () => {
+            showPage('home');
+        });
+        
+        document.getElementById('back-to-home-from-teacher').addEventListener('click', () => {
+            showPage('home');
+        });
+        
+        document.getElementById('back-to-dashboard-from-results').addEventListener('click', () => {
+            showPage('dashboard');
+        });
+        
+        document.getElementById('back-to-dashboard-from-demo').addEventListener('click', () => {
+            showPage('dashboard');
+        });
+        
+        document.getElementById('take-test-btn').addEventListener('click', () => {
+            // Start the quiz
+            state.currentQuiz = 'iq';
+            state.currentQuestion = 0;
+            state.answers = {};
+            state.quizStarted = new Date();
+            loadQuestion();
+            showPage('quiz');
+        });
+        
+        document.getElementById('take-demo-btn').addEventListener('click', () => {
+            // Reset demo stats
+            state.attentionLevel = 50;
+            state.focusTime = 0;
+            state.distractions = 0;
+            attentionLevelEl.textContent = '0%';
+            focusTimeEl.textContent = '0s';
+            distractionsEl.textContent = '0';
+            
+            showPage('demo');
+        });
+        
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            state.studentData = null;
+            showPage('home');
+        });
+        
+        startDemoBtn.addEventListener('click', startDemo);
+        stopDemoBtn.addEventListener('click', stopDemo);
+        joinClassBtn.addEventListener('click', joinLiveClass);
+    
+        // Phone number validation
+        document.getElementById('phone').addEventListener('input', function() {
+            const phoneError = document.getElementById('phone-error');
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+            
+            if (this.value.length !== 10 && this.value.length > 0) {
+                phoneError.style.display = 'block';
+                this.classList.add('invalid');
+            } else {
+                phoneError.style.display = 'none';
+                this.classList.remove('invalid');
+            }
+        });
+    
+        // Signup form submission
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const parentEmail = document.getElementById('parentEmail').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const confirmPassword = document.getElementById('confirmPassword').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const grade = document.getElementById('grade').value;
+            const studentEmail = document.getElementById('studentEmail').value.trim();
+            
+            // Validate form
+            let isValid = true;
+            
+            if (!firstName) {
+                document.getElementById('firstName-error').textContent = 'First name is required';
+                document.getElementById('firstName-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('firstName-error').classList.add('hidden');
+            }
+            
+            if (!lastName) {
+                document.getElementById('lastName-error').textContent = 'Last name is required';
+                document.getElementById('lastName-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('lastName-error').classList.add('hidden');
+            }
+            
+            if (!parentEmail) {
+                document.getElementById('parentEmail-error').textContent = 'Parent email is required';
+                document.getElementById('parentEmail-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('parentEmail-error').classList.add('hidden');
+            }
+            
+            if (!password) {
+                document.getElementById('password-error').textContent = 'Password is required';
+                document.getElementById('password-error').classList.remove('hidden');
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('password-error').textContent = 'Password must be at least 6 characters';
+                document.getElementById('password-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('password-error').classList.add('hidden');
+            }
+            
+            if (!confirmPassword) {
+                document.getElementById('confirmPassword-error').textContent = 'Please confirm your password';
+                document.getElementById('confirmPassword-error').classList.remove('hidden');
+                isValid = false;
+            } else if (confirmPassword !== password) {
+                document.getElementById('confirmPassword-error').textContent = 'Passwords do not match';
+                document.getElementById('confirmPassword-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('confirmPassword-error').classList.add('hidden');
+            }
+            
+            if (!phone) {
+                document.getElementById('phone-error').textContent = 'Phone number is required';
+                document.getElementById('phone-error').style.display = 'block';
+                document.getElementById('phone').classList.add('invalid');
+                isValid = false;
+            } else if (phone.length !== 10) {
+                document.getElementById('phone-error').textContent = 'Phone number must be 10 digits';
+                document.getElementById('phone-error').style.display = 'block';
+                document.getElementById('phone').classList.add('invalid');
+                isValid = false;
+            } else {
+                document.getElementById('phone-error').style.display = 'none';
+                document.getElementById('phone').classList.remove('invalid');
+            }
+            
+            if (!grade) {
+                document.getElementById('grade-error').textContent = 'Please select your grade group';
+                document.getElementById('grade-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('grade-error').classList.add('hidden');
+            }
+            
+            if (isValid) {
+                // Create student object
+                const student = {
+                    id: mockDatabase.students.length + 1,
+                    first_name: firstName,
+                    last_name: lastName,
+                    parent_email: parentEmail,
+                    student_email: studentEmail || null,
+                    phone: phone,
+                    grade_group: grade,
+                    signup_date: new Date().toISOString(),
+                    iq_score: null,
+                    eq_score: null,
+                    learning_pace: null,
+                    mood_data: null
+                };
+                
+                // Save to mock database
+                mockDatabase.students.push(student);
+                
+                // Also add to users if student email was provided
+                if (studentEmail) {
+                    mockDatabase.users.push({
+                        email: studentEmail,
+                        password: password,
+                        firstName: firstName,
+                        lastName: lastName
+                    });
+                }
+                
+                // Always add parent as a user
+                mockDatabase.users.push({
+                    email: parentEmail,
+                    password: password,
+                    firstName: firstName,
+                    lastName: lastName
+                });
+                
+                // Save student data to state
+                state.studentData = {
+                    firstName,
+                    lastName,
+                    parentEmail,
+                    studentEmail,
+                    phone,
+                    grade
+                };
+                
+                state.gradeGroup = grade; // Set the grade group for quizzes
+                
+                // Redirect to login page with prefilled email
+                alert('Registration successful! Please login with your parent email and password.');
+                document.getElementById('loginEmail').value = parentEmail;
+                showPage('login');
+            }
+        });
+    
+        // Login form submission
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            // Validate form
+            let isValid = true;
+            
+            if (!email) {
+                document.getElementById('loginEmail-error').textContent = 'Parent email is required';
+                document.getElementById('loginEmail-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('loginEmail-error').classList.add('hidden');
+            }
+            
+            if (!password) {
+                document.getElementById('loginPassword-error').textContent = 'Password is required';
+                document.getElementById('loginPassword-error').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('loginPassword-error').classList.add('hidden');
+            }
+            
+            if (isValid) {
+                // Check credentials against mock database
+                const user = mockDatabase.users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    // Find student data in mock database
+                    const student = mockDatabase.students.find(s => 
+                        s.student_email === email || s.parent_email === email
+                    );
+                    
+                    if (student) {
+                        // Save user data
+                        state.studentData = {
+                            firstName: student.first_name,
+                            lastName: student.last_name,
+                            studentEmail: student.student_email,
+                            parentEmail: student.parent_email,
+                            phone: student.phone,
+                            grade: student.grade_group
+                        };
+                        
+                        state.gradeGroup = student.grade_group; // Set the grade group for quizzes
+                        
+                        // Show dashboard
+                        showPage('dashboard');
+                    } else {
+                        alert('Student record not found. Please register first.');
+                    }
+                } else {
+                    alert('Invalid email or password. Please try again.');
+                }
+            }
+        });
+    
+        // Quiz Functions
+        function loadQuestion() {
+            const questions = state.questions[state.gradeGroup][state.currentQuiz];
+            const currentQ = questions[state.currentQuestion];
+            
+            // Update UI
+            document.getElementById('quiz-type').textContent = 
+                state.currentQuiz === 'iq' ? 'IQ Quiz' : 'EQ Quiz';
+                
+            document.getElementById('quiz-progress').textContent = 
+                `Question ${state.currentQuestion + 1} of ${questions.length}`;
+                
+            document.getElementById('question-text').textContent = currentQ.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            currentQ.options.forEach((option, i) => {
+                const optionBtn = document.createElement('button');
+                optionBtn.className = 'option-btn';
+                optionBtn.dataset.option = i + 1;
+                optionBtn.textContent = option;
+                
+                // Check if this option was previously selected
+                if (state.answers[`${state.currentQuiz}-${state.currentQuestion}`] === option) {
+                    optionBtn.classList.add('selected');
+                }
+                
+                optionBtn.addEventListener('click', () => {
+                    // Remove selected class from all options
+                    document.querySelectorAll('.option-btn').forEach(btn => {
+                        btn.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    optionBtn.classList.add('selected');
+                    
+                    // Save answer
+                    state.answers[`${state.currentQuiz}-${state.currentQuestion}`] = option;
+                });
+                
+                optionsContainer.appendChild(optionBtn);
+            });
+            
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = state.currentQuestion === 0 && state.currentQuiz === 'iq';
+            
+            if (state.currentQuestion === questions.length - 1 && state.currentQuiz === 'eq') {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('submit-quiz').classList.remove('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('submit-quiz').classList.add('hidden');
+            }
+        }
+    
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            if (state.currentQuestion > 0) {
+                state.currentQuestion--;
+            } else if (state.currentQuiz === 'eq') {
+                state.currentQuiz = 'iq';
+                state.currentQuestion = state.questions[state.gradeGroup]['iq'].length - 1;
+            }
+            loadQuestion();
+        });
+    
+        document.getElementById('next-btn').addEventListener('click', () => {
+            const questions = state.questions[state.gradeGroup][state.currentQuiz];
+            
+            if (state.currentQuestion < questions.length - 1) {
+                state.currentQuestion++;
+            } else if (state.currentQuiz === 'iq') {
+                state.currentQuiz = 'eq';
+                state.currentQuestion = 0;
+                // Start mood detection when EQ quiz begins
+                startMoodDetection();
+                moodContainer.style.display = 'block';
+            }
+            loadQuestion();
+        });
+    
+        document.getElementById('submit-quiz').addEventListener('click', () => {
+            state.quizFinished = new Date();
+            showResults();
+        });
+    
+        function showResults() {
+            // Calculate time taken
+            const timeTaken = (state.quizFinished - state.quizStarted) / 1000; // in seconds
+            const totalQuestions = 
+                state.questions[state.gradeGroup]['iq'].length + 
+                state.questions[state.gradeGroup]['eq'].length;
+            const avgTimePerQuestion = timeTaken / totalQuestions;
+            
+            // Determine learning pace
+            let learningPace;
+            if (avgTimePerQuestion < 15) {
+                learningPace = 'fast';
+            } else if (avgTimePerQuestion > 30) {
+                learningPace = 'slow';
+            } else {
+                learningPace = 'medium';
+            }
+            
+            // Calculate IQ score
+            const iqQuestions = state.questions[state.gradeGroup]['iq'];
+            let iqScore = 0;
+            iqQuestions.forEach((q, i) => {
+                const userAnswer = state.answers[`iq-${i}`];
+                if (userAnswer === q.answer) {
+                    iqScore++;
+                }
+            });
+            const iqPercentage = (iqScore / iqQuestions.length) * 100;
+            
+            // Calculate EQ score
+            const eqQuestions = state.questions[state.gradeGroup]['eq'];
+            let eqScore = 0;
+            eqQuestions.forEach((q, i) => {
+                const userAnswer = state.answers[`eq-${i}`];
+                if (userAnswer === q.answer) {
+                    eqScore++;
+                }
+            });
+            const eqPercentage = (eqScore / eqQuestions.length) * 100;
+            
+            // Analyze mood data
+            let moodAnalysis = "No mood data collected";
+            let moodScore = 50; // Default neutral score
+            
+            if (state.moodData.length > 0) {
+                const moodCounts = {
+                    'Happy': 0,
+                    'Neutral': 0,
+                    'Sad': 0,
+                    'Angry': 0,
+                    'Surprised': 0
+                };
+                
+                state.moodData.forEach(mood => {
+                    moodCounts[mood] = (moodCounts[mood] || 0) + 1;
+                });
+                
+                // Calculate mood score (Happy = 100, Neutral = 50, Sad/Angry = 0)
+                const happyPercent = (moodCounts['Happy'] / state.moodData.length) * 100;
+                const neutralPercent = (moodCounts['Neutral'] / state.moodData.length) * 50;
+                const negativePercent = ((moodCounts['Sad'] + moodCounts['Angry']) / state.moodData.length) * 0;
+                moodScore = happyPercent + neutralPercent + negativePercent;
+                
+                // Determine dominant mood
+                let dominantMood = 'Neutral';
+                let maxCount = 0;
+                for (const mood in moodCounts) {
+                    if (moodCounts[mood] > maxCount) {
+                        maxCount = moodCounts[mood];
+                        dominantMood = mood;
+                    }
+                }
+                
+                moodAnalysis = `
+                    <p><strong>Dominant Mood:</strong> ${dominantMood}</p>
+                    <p><strong>Mood Distribution:</strong></p>
+                    <ul>
+                        <li>Happy: ${((moodCounts['Happy'] / state.moodData.length) * 100).toFixed(1)}%</li>
+                        <li>Neutral: ${((moodCounts['Neutral'] / state.moodData.length) * 100).toFixed(1)}%</li>
+                        <li>Sad: ${((moodCounts['Sad'] / state.moodData.length) * 100).toFixed(1)}%</li>
+                        <li>Angry: ${((moodCounts['Angry'] / state.moodData.length) * 100).toFixed(1)}%</li>
+                        <li>Surprised: ${((moodCounts['Surprised'] / state.moodData.length) * 100).toFixed(1)}%</li>
+                    </ul>
+                    <p><strong>Attention Warnings:</strong> ${state.attentionWarnings}</p>
+                `;
+            }
+            
+            // Combine EQ score with mood score (50% each)
+            const combinedEQScore = (eqPercentage * 0.5) + (moodScore * 0.5);
+            
+            // Update student record in mock database
+            const studentIndex = mockDatabase.students.findIndex(s => 
+                s.parent_email === state.studentData.parentEmail
+            );
+            
+            if (studentIndex !== -1) {
+                mockDatabase.students[studentIndex].iq_score = iqPercentage;
+                mockDatabase.students[studentIndex].eq_score = combinedEQScore;
+                mockDatabase.students[studentIndex].learning_pace = learningPace;
+                mockDatabase.students[studentIndex].mood_data = state.moodData;
+            }
+            
+            // Update UI
+            document.getElementById('student-info').innerHTML = `
+                <p><strong>Name:</strong> ${state.studentData.firstName} ${state.studentData.lastName}</p>
+                <p><strong>Grade Group:</strong> ${state.gradeGroup}</p>
+            `;
+            
+            const learningPaceElement = document.getElementById('learning-pace');
+            learningPaceElement.textContent = `Your Learning Pace: ${learningPace.charAt(0).toUpperCase() + learningPace.slice(1)}`;
+            learningPaceElement.className = `learning-pace pace-${learningPace}`;
+            
+            // Show IQ results
+            const iqResultsContainer = document.getElementById('iq-results');
+            iqResultsContainer.innerHTML = '';
+            
+            state.questions[state.gradeGroup]['iq'].forEach((q, i) => {
+                const userAnswer = state.answers[`iq-${i}`];
+                const isCorrect = userAnswer === q.answer;
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                resultItem.innerHTML = `
+                    <p><strong>Question ${i + 1}:</strong> ${q.question}</p>
+                    <p>Your answer: <span class="user-answer ${isCorrect ? 'correct' : 'incorrect'}">${userAnswer || 'Not answered'}</span></p>
+                    ${!isCorrect ? `<p>Correct answer: <span class="correct-answer">${q.answer}</span></p>` : ''}
+                `;
+                
+                iqResultsContainer.appendChild(resultItem);
+            });
+            
+            // Show EQ results
+            const eqResultsContainer = document.getElementById('eq-results');
+            eqResultsContainer.innerHTML = '';
+            
+            state.questions[state.gradeGroup]['eq'].forEach((q, i) => {
+                const userAnswer = state.answers[`eq-${i}`];
+                const isCorrect = userAnswer === q.answer;
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                resultItem.innerHTML = `
+                    <p><strong>Question ${i + 1}:</strong> ${q.question}</p>
+                    <p>Your answer: <span class="user-answer ${isCorrect ? 'correct' : 'incorrect'}">${userAnswer || 'Not answered'}</span></p>
+                    ${!isCorrect ? `<p>Correct answer: <span class="correct-answer">${q.answer}</span></p>` : ''}
+                `;
+                
+                eqResultsContainer.appendChild(resultItem);
+            });
+    
+            // Show mood results
+            const moodResultsContainer = document.getElementById('mood-results');
+            moodResultsContainer.innerHTML = `
+                <div class="result-item">
+                    <p><strong>IQ Quiz Score:</strong> ${iqPercentage.toFixed(1)}%</p>
+                    <p><strong>EQ Quiz Score:</strong> ${eqPercentage.toFixed(1)}%</p>
+                    <p><strong>Mood Score:</strong> ${moodScore.toFixed(1)}%</p>
+                    <p><strong>Combined EQ Score:</strong> ${combinedEQScore.toFixed(1)}%</p>
+                    ${moodAnalysis}
+                </div>
+            `;
+            
+            showPage('results');
+            stopMoodDetection();
+        }
+    
+        document.getElementById('restart-btn').addEventListener('click', () => {
+            // Reset quiz state
+            state.currentQuiz = 'iq';
+            state.currentQuestion = 0;
+            state.answers = {};
+            state.moodData = [];
+            state.attentionWarnings = 0;
+            
+            showPage('dashboard');
+        });
+    
+        // Enhanced Chatbot functionality
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotSend = document.getElementById('chatbot-send');
+        const chatbotMessages = document.getElementById('chatbot-messages');
+        
+        // Toggle chatbot visibility
+        chatbotToggle.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('visible');
+        });
+        
+        chatbotClose.addEventListener('click', () => {
+            chatbotContainer.classList.remove('visible');
+        });
+        
+        // Send message function
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                // Add user message
+                addMessage(message, 'user');
+                chatbotInput.value = '';
+                
+                // Bot response
+                setTimeout(() => {
+                    const response = getBotResponse(message);
+                    addMessage(response, 'bot');
+                }, 500);
+            }
+        }
+        
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chatbot-message', `${sender}-message`);
+            messageDiv.textContent = text;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        // Get bot response
+        function getBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('help') || lowerMessage.includes('assist')) {
+                return "Of course! I can help you with questions about the quizzes, registration process, or anything about EduQuest. What would you like to know?";
+            } else if (lowerMessage.includes('register') || lowerMessage.includes('sign up')) {
+                return "To register, click on 'Student Sign Up' on the home page and fill out the form with your details. You'll need your parent's email, phone number, and your grade group to get started!";
+            } else if (lowerMessage.includes('login')) {
+                return "If you already have an account, click on 'Student Login' to access your dashboard with motivational quotes and demo classes!";
+            } else if (lowerMessage.includes('quiz') || lowerMessage.includes('test')) {
+                return "EduQuest has two types of quizzes: IQ (intelligence) and EQ (emotional intelligence). After registration, you'll start with IQ questions, then move to EQ questions. Your results will show your learning pace!";
+            } else if (lowerMessage.includes('grade') || lowerMessage.includes('age')) {
+                return "We have quizzes for different grade groups: 1-3, 4-6, and 7-10. Choose the one that matches your current grade level for the best experience!";
+            } else if (lowerMessage.includes('teacher') || lowerMessage.includes('educator')) {
+                return "Teachers can login to view student progress and learning analytics. The teacher portal shows IQ/EQ scores and learning paces for all students.";
+            } else if (lowerMessage.includes('hi') || lowerMessage.includes('hello') || lowerMessage.includes('hey')) {
+                return "Hello there! I'm Kitty the Cat, your EduQuest helper. How can I make your learning journey more fun today?";
+            } else if (lowerMessage.includes('result') || lowerMessage.includes('score')) {
+                return "After completing both quizzes, you'll see your results page with your learning pace (fast, medium, or slow) and which answers you got right or wrong. It's not about scores, but about understanding how you learn best!";
+            } else if (lowerMessage.includes('phone') || lowerMessage.includes('number')) {
+                return "We need your phone number to contact you about your quiz results and learning progress. Don't worry, we'll keep your information safe!";
+            } else if (lowerMessage.includes('about') || lowerMessage.includes('creators')) {
+                return "EduQuest was created by Nishanth Keekan, Apoorva Bhat, Kritika Sharma, and Neeshith Sahal to make learning fun and interactive for students of all ages!";
+            } else if (lowerMessage.includes('mood') || lowerMessage.includes('emotion')) {
+                return "During the EQ quiz, we analyze your facial expressions to understand your emotional state. This helps us provide better feedback about your emotional intelligence!";
+            } else if (lowerMessage.includes('quote') || lowerMessage.includes('motivation')) {
+                return "Every time you login, you'll see a new motivational quote to inspire your learning journey!";
+            } else if (lowerMessage.includes('demo') || lowerMessage.includes('class')) {
+                return "After logging in, you can try our demo class which includes face recognition and sleep tracking to enhance your learning experience!";
+            } else {
+                return "I'm a friendly cat who loves learning! Could you ask me something about EduQuest? I can tell you about registration, quizzes, or your results!";
+            }
+        }
+        
+        // Event listeners
+        chatbotSend.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    
+        // Make the cat mascot move around occasionally
+        function moveCatMascot() {
+            const cat = document.getElementById('chatbot-toggle');
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            
+            // Only move if the chatbot is not open
+            if (!chatbotContainer.classList.contains('visible')) {
+                const newX = Math.random() * (viewportWidth - 100);
+                const newY = Math.random() * (viewportHeight - 100);
+                
+                cat.style.transition = 'all 2s ease-in-out';
+                cat.style.right = `auto`;
+                cat.style.bottom = `auto`;
+                cat.style.left = `${newX}px`;
+                cat.style.top = `${newY}px`;
+                
+                // Reset position after animation
+                setTimeout(() => {
+                    cat.style.transition = 'none';
+                    cat.style.right = '20px';
+                    cat.style.bottom = '20px';
+                    cat.style.left = 'auto';
+                    cat.style.top = 'auto';
+                }, 2000);
+            }
+            
+            // Schedule next movement
+            setTimeout(moveCatMascot, 15000 + Math.random() * 15000);
+        }
+        
+        // Teacher Portal Functions
+        const studentsTableBody = document.getElementById('students-table-body');
+        const studentSearch = document.getElementById('student-search');
+        const searchBtn = document.getElementById('search-btn');
+        const refreshBtn = document.getElementById('refresh-students');
+        const prevPageBtn = document.getElementById('prev-page');
+        const nextPageBtn = document.getElementById('next-page');
+        const pageInfo = document.getElementById('page-info');
+        const totalStudentsEl = document.getElementById('total-students');
+        const avgIqEl = document.getElementById('avg-iq');
+        const avgEqEl = document.getElementById('avg-eq');
+        const fastLearnersEl = document.getElementById('fast-learners');
+        const studentModal = document.getElementById('student-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        
+        // Current page state
+        let currentPage = 1;
+        const studentsPerPage = 5;
+        let allStudents = [];
+        
+        // Initialize the portal
+        document.addEventListener('DOMContentLoaded', () => {
+            // For demo purposes, use mock database
+            allStudents = mockDatabase.students;
+            updateDashboardStats();
+            renderStudentsTable();
+            
+            // Start the cat movement after initial delay
+            setTimeout(moveCatMascot, 10000);
+        });
+        
+        // Event listeners for teacher portal
+        studentSearch.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchStudents();
+            }
+        });
+        
+        searchBtn.addEventListener('click', searchStudents);
+        refreshBtn.addEventListener('click', loadStudents);
+        prevPageBtn.addEventListener('click', goToPrevPage);
+        nextPageBtn.addEventListener('click', goToNextPage);
+        closeModalBtn.addEventListener('click', closeModal);
+        
+        // Contact parent button functionality
+        document.getElementById('contact-parent').addEventListener('click', () => {
+            const email = document.getElementById('detail-parent-email').textContent;
+            if (email && email !== 'N/A') {
+                window.open(`mailto:${email}?subject=About your child's EduQuest results`, '_blank');
+            } else {
+                alert('No parent email available for this student.');
+            }
+        });
+        
+        // Download report button functionality
+        document.getElementById('download-report').addEventListener('click', () => {
+            alert('In a complete implementation, this would generate and download a PDF report.');
+        });
+        
+        // Functions for teacher portal
+        function fetchStudents() {
+            // In a real implementation, you would fetch from your API
+            // For demo, use our mock database
+            allStudents = mockDatabase.students;
+            updateDashboardStats();
+            renderStudentsTable();
+        }
+        
+        function loadStudents() {
+            // Show loading state
+            studentsTableBody.innerHTML = '<tr><td colspan="9" class="no-students">Loading students...</td></tr>';
+            
+            // Refresh button animation
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                fetchStudents();
+                refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+            }, 1000);
+        }
+        
+        function searchStudents() {
+            const searchTerm = studentSearch.value.trim().toLowerCase();
+            
+            if (searchTerm === '') {
+                loadStudents();
+                return;
+            }
+            
+            // Show loading state
+            studentsTableBody.innerHTML = '<tr><td colspan="9" class="no-students">Searching students...</td></tr>';
+            
+            // Filter the mock database
+            const filteredStudents = mockDatabase.students.filter(student => 
+                student.first_name.toLowerCase().includes(searchTerm) ||
+                student.last_name.toLowerCase().includes(searchTerm) ||
+                student.parent_email.toLowerCase().includes(searchTerm) ||
+                (student.student_email && student.student_email.toLowerCase().includes(searchTerm)) ||
+                student.grade_group.includes(searchTerm)
+            );
+            
+            currentPage = 1;
+            allStudents = filteredStudents;
+            updateDashboardStats();
+            renderStudentsTable();
+        }
+        
+        function updateDashboardStats() {
+            totalStudentsEl.textContent = allStudents.length;
+            
+            // Calculate average IQ score
+            const iqScores = allStudents.filter(s => s.iq_score !== null && s.iq_score !== undefined).map(s => s.iq_score);
+            const avgIq = iqScores.length > 0 ? 
+                (iqScores.reduce((a, b) => a + b, 0) / iqScores.length) : 0;
+            avgIqEl.textContent = avgIq.toFixed(1);
+            
+            // Calculate average EQ score
+            const eqScores = allStudents.filter(s => s.eq_score !== null && s.eq_score !== undefined).map(s => s.eq_score);
+            const avgEq = eqScores.length > 0 ? 
+                (eqScores.reduce((a, b) => a + b, 0) / eqScores.length) : 0;
+            avgEqEl.textContent = avgEq.toFixed(1);
+            
+            // Count fast learners
+            const fastLearners = allStudents.filter(s => s.learning_pace === 'fast').length;
+            fastLearnersEl.textContent = fastLearners;
+        }
+        
+        function renderStudentsTable() {
+            studentsTableBody.innerHTML = '';
+            
+            const startIndex = (currentPage - 1) * studentsPerPage;
+            const endIndex = Math.min(startIndex + studentsPerPage, allStudents.length);
+            const studentsToShow = allStudents.slice(startIndex, endIndex);
+            
+            if (studentsToShow.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="9" class="no-students">No students found</td>`;
+                studentsTableBody.appendChild(row);
+            } else {
+                studentsToShow.forEach((student, index) => {
+                    const row = document.createElement('tr');
+                    row.style.animationDelay = `${index * 0.05}s`;
+                    row.classList.add('animated-row');
+                    
+                    row.innerHTML = `
+                        <td>${student.id}</td>
+                        <td>${student.first_name} ${student.last_name}</td>
+                        <td>Grade ${student.grade_group}</td>
+                        <td>${student.parent_email}</td>
+                        <td>${student.signup_date || 'N/A'}</td>
+                        <td>${student.iq_score !== null && student.iq_score !== undefined ? student.iq_score.toFixed(1) : '--'}</td>
+                        <td>${student.eq_score !== null && student.eq_score !== undefined ? student.eq_score.toFixed(1) : '--'}</td>
+                        <td>
+                            <span class="pace-cell pace-${student.learning_pace || 'medium'}">
+                                ${student.learning_pace || 'N/A'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="action-btn view-details" data-id="${student.id}">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </td>
+                    `;
+                    studentsTableBody.appendChild(row);
+                });
+                
+                // Add event listeners to view buttons
+                document.querySelectorAll('.view-details').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const studentId = parseInt(btn.getAttribute('data-id'));
+                        showStudentDetails(studentId);
+                    });
+                });
+            }
+            
+            // Update pagination controls
+            updatePaginationControls();
+        }
+        
+        function updatePaginationControls() {
+            const totalPages = Math.ceil(allStudents.length / studentsPerPage);
+            
+            pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+            prevPageBtn.disabled = currentPage <= 1;
+            nextPageBtn.disabled = currentPage >= totalPages;
+        }
+        
+        function goToPrevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderStudentsTable();
+            }
+        }
+        
+        function goToNextPage() {
+            const totalPages = Math.ceil(allStudents.length / studentsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderStudentsTable();
+            }
+        }
+        
+        function showStudentDetails(studentId) {
+            // Find student in mock database
+            const student = mockDatabase.students.find(s => s.id === studentId);
+            
+            if (student) {
+                // Update modal with student details
+                document.getElementById('detail-name').textContent = 
+                    `${student.first_name} ${student.last_name}`;
+                document.getElementById('detail-grade').textContent = 
+                    `Grade ${student.grade_group}`;
+                document.getElementById('detail-parent-email').textContent = 
+                    student.parent_email;
+                document.getElementById('detail-student-email').textContent = 
+                    student.student_email || 'N/A';
+                document.getElementById('detail-phone').textContent = 
+                    student.phone || 'N/A';
+                document.getElementById('detail-signup-date').textContent = 
+                    student.signup_date || 'N/A';
+                document.getElementById('detail-iq-score').textContent = 
+                    student.iq_score !== null && student.iq_score !== undefined ? student.iq_score.toFixed(1) : '--';
+                document.getElementById('detail-eq-score').textContent = 
+                    student.eq_score !== null && student.eq_score !== undefined ? student.eq_score.toFixed(1) : '--';
+                
+                const paceValue = document.getElementById('detail-pace');
+                paceValue.textContent = student.learning_pace || '--';
+                paceValue.className = 'pace-value';
+                if (student.learning_pace) {
+                    paceValue.classList.add(`pace-${student.learning_pace}`);
+                }
+                
+                // Update mood analysis
+                const moodDetails = document.getElementById('mood-details');
+                moodDetails.innerHTML = '';
+                
+                if (student.mood_data) {
+                    // Count mood occurrences
+                    const moodCounts = {};
+                    student.mood_data.forEach(mood => {
+                        moodCounts[mood] = (moodCounts[mood] || 0) + 1;
+                    });
+                    
+                    // Calculate percentages
+                    const totalMoods = student.mood_data.length;
+                    for (const mood in moodCounts) {
+                        const percentage = ((moodCounts[mood] / totalMoods) * 100).toFixed(1);
+                        
+                        const moodItem = document.createElement('div');
+                        moodItem.className = 'mood-item';
+                        moodItem.innerHTML = `
+                            <div class="mood-type">${mood}</div>
+                            <div class="mood-percentage">${percentage}%</div>
+                        `;
+                        moodDetails.appendChild(moodItem);
+                    }
+                } else {
+                    document.getElementById('mood-chart').innerHTML = '<p>No mood data available</p>';
+                    moodDetails.innerHTML = '<p>No mood analysis data was collected for this student.</p>';
+                }
+                
+                // Show modal
+                studentModal.classList.add('visible');
+            } else {
+                alert('Student details not found.');
+            }
+        }
+        
+        function closeModal() {
+            studentModal.classList.remove('visible');
+        }
+    </script>
+</body>
+</html> 
